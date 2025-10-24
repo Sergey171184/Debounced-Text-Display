@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debounced Text Display</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Отложенный вывод текста</h1>
+        <p class="subtitle">Реализация паттерна Debounce для оптимизации отображения ввода</p>
+
+        <div class="input-group">
+            <label for="textInput">Поле ввода текста:</label>
+            <input type="text" id="textInput" placeholder="Введите текст здесь...">
+            <div class="input-hint">Текст будет отображен с задержкой 300мс после завершения ввода</div>
+        </div>
+
+        <div class="output-section">
+            <h2>Результат:</h2>
+            <p id="displayText" class="display-text">Текст появится здесь после завершения ввода...</p>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-text">Ожидание ввода</span>
+                <span class="status-dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"> defer</script>
+</body>
+
+</html>

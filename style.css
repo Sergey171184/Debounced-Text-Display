@@ -1,0 +1,208 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    width: 100%;
+    animation: containerAppear 0.5s ease-out;
+}
+
+@keyframes containerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #2d3748;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 2.2em;
+    font-weight: 600;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 35px;
+    font-size: 1.1em;
+}
+
+/* Стили для группы ввода */
+.input-group {
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #4a5568;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+#textInput {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    outline: none;
+    background: #fafafa;
+}
+
+#textInput:focus {
+    border-color: #4299e1;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.input-hint {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #718096;
+    font-style: italic;
+}
+
+/* Стили для секции вывода */
+.output-section {
+    background: #f7fafc;
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 4px solid #4299e1;
+}
+
+.output-section h2 {
+    color: #2d3748;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.display-text {
+    min-height: 80px;
+    padding: 18px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 17px;
+    color: #4a5568;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+    word-wrap: break-word;
+    margin-bottom: 15px;
+}
+
+.display-text.has-content {
+    border-color: #4299e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    color: #2d3748;
+}
+
+/* Индикатор статуса */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.waiting {
+    background: #f0fff4;
+    color: #2f855a;
+    border: 1px solid #9ae6b4;
+}
+
+.status-indicator.typing {
+    background: #fffaf0;
+    color: #dd6b20;
+    border: 1px solid #fbd38d;
+}
+
+.status-indicator.updated {
+    background: #ebf8ff;
+    color: #3182ce;
+    border: 1px solid #90cdf4;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.waiting .status-dot {
+    background: #38a169;
+}
+
+.status-indicator.typing .status-dot {
+    background: #ed8936;
+    animation: pulse 1.5s infinite;
+}
+
+.status-indicator.updated .status-dot {
+    background: #3182ce;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.2);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .subtitle {
+        font-size: 1em;
+    }
+
+    #textInput {
+        padding: 12px 14px;
+    }
+}
